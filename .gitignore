@@ -1,5 +1,8 @@
-venv/
 .env
-__pycache__/
 *.pyc
 research_output.txt
+.venv/
+.vscode/
+/data
+models/
+__pycache__/

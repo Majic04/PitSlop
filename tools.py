@@ -1,16 +1,17 @@
 from langchain_core.tools import tool
 from ddgs import DDGS
-from langchain_community.utilities import WikipediaAPIWrapper
-from langchain_community.tools import WikipediaQueryRun
 from datetime import datetime
 
 @tool
 def search_tool(query: str) -> str:
     """Search the web for information."""
-    results = DDGS().text(query, max_results=5)
+    try:
+        results = DDGS().text(query, max_results=5)
+    except Exception as e:
+        return f"Search failed ({e}). Try a different query or answer without web search."
 
     return "\n".join(
-        f"{r['title']} - {r['href']}"
+        f"{r['title']} - {r['href']}: {r.get('body', '')}"
         for r in results
     )
 
@@ -24,10 +25,3 @@ def save_to_txt(data: str) -> str:
     return "Saved to research_output.txt"
 
 tools = [search_tool, save_to_txt]
-
-
-
-#NE MARCHAIT PAS LE 24 JUIN 2026
-#wikipedia_api_wrapper = WikipediaAPIWrapper(top_k_results=1, doc_content_chars_max=1000)
-#wikipedia_tool = WikipediaQueryRun(api_wrapper=wikipedia_api_wrapper)
-

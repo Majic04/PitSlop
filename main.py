@@ -40,6 +40,7 @@ prompt = ChatPromptTemplate.from_messages(
 agent = create_agent(
     model=llm,
     tools=tools,
+    response_format=ResearchResponse,
     system_prompt=f"""
 You are a research assistant.
 Use tools when useful.
