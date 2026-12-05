@@ -15,3 +15,5 @@ def relatif(g):
 for course, g in df[df["Annee"] == 2018].groupby("Course"):
     df.loc[g.index, "Compound"] = relatif(g)
 
+df["Neutralise"] = df["TrackStatus"].astype(str).str.contains("[4567]")
+print(df.info(), df.head())
